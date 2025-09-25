@@ -1,0 +1,94 @@
+<div [@fadeInDelayed]>
+  <div class="login-container d-flex align-items-center justify-content-center min-vh-100">
+    <div class="login-card shadow-lg p-4 rounded-4">
+      <div class="text-center mb-4">
+        <h2 class="brand">Bem-vindo à FullMed</h2>
+        <p class="text-muted">Faça login para continuar</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+          <input 
+            type="email" 
+            class="form-control rounded-3" 
+            id="email" 
+            formControlName="email"
+            placeholder="Digite seu e-mail"
+            [class.is-invalid]="f['email'].invalid && f['email'].touched">
+          @if (f['email'].errors?.['required']) {
+            <div class="invalid-feedback">
+              E-mail é obrigatório
+            </div>
+          }
+          @if (f['email'].errors?.['email']) {
+            <div class="invalid-feedback">
+              E-mail inválido
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="senha" class="form-label">Senha</label>
+          <input 
+            type="password" 
+            class="form-control rounded-3" 
+            id="senha" 
+            formControlName="senha"
+            placeholder="Digite sua senha"
+            [class.is-invalid]="f['senha'].invalid && f['senha'].touched">
+          @if (f['senha'].errors?.['required']) {
+            <div class="invalid-feedback">
+              Senha é obrigatória
+            </div>
+          }
+          @if (f['senha'].errors?.['minlength']) {
+            <div class="invalid-feedback">
+              Senha deve ter pelo menos 6 caracteres
+            </div>
+          }
+        </div>
+
+        <div class="mb-3 form-check">
+          <input 
+            type="checkbox" 
+            class="form-check-input" 
+            id="lembrar" 
+            formControlName="lembrar">
+          <label class="form-check-label" for="lembrar">Lembrar meu e-mail</label>
+        </div>
+
+        <div class="d-grid">
+          <button 
+            type="submit" 
+            class="btn btn-primary rounded-3 fw-bold"
+            [disabled]="loginForm.invalid || loading()">
+            @if (loading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Entrar
+          </button>
+        </div>
+
+        <!-- Mensagem de erro -->
+        @if (error()) {
+          <div class="alert alert-danger mt-3">
+            {{ error() }}
+          </div>
+        }
+
+        <div class="text-center mt-3">
+          <a routerLink="/password-recover-request" class="text-decoration-none">
+            Esqueceu a senha?
+          </a>
+        </div>
+
+        <div class="text-center mt-3">
+          <a routerLink="/register" class="text-decoration-none">
+            Ainda não possui uma conta? Criar uma conta
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

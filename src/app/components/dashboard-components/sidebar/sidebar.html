@@ -1,0 +1,54 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-content">
+    <!-- Menu Items -->
+    <nav class="sidebar-menu">
+      <ul class="nav flex-column">
+        @for (item of menuItems; track item.id) {
+          <li class="nav-item" [class.has-children]="item.children">
+            <a 
+              class="nav-link" 
+              [class.active]="isActiveRoute(item.route)"
+              [class.has-children]="item.children"
+              (click)="onMenuItemClick(item, $event)"
+              href="javascript:void(0)">
+              
+              <i class="nav-icon" [class]="item.icon"></i>
+              
+              <span class="nav-text" [class.collapsed]="isCollapsed">
+                {{ item.title }}
+              </span>
+              
+              @if (item.children) {
+                <i 
+                  class="submenu-toggle fas" 
+                  [class]="activeMenu === item.id ? 'fa-chevron-down' : 'fa-chevron-right'"
+                  [class.collapsed]="isCollapsed">
+                </i>
+              }
+            </a>
+            
+            <!-- Submenu -->
+            @if (item.children && activeMenu === item.id) {
+              <ul class="submenu nav flex-column" [class.collapsed]="isCollapsed">
+                @for (child of item.children; track child.id) {
+                  <li class="nav-item">
+                    <a 
+                      class="nav-link submenu-item" 
+                      [class.active]="isActiveRoute(child.route)"
+                      (click)="onMenuItemClick(child, $event)"
+                      href="javascript:void(0)">
+                      <i class="nav-icon" [class]="child.icon"></i>
+                      <span class="nav-text" [class.collapsed]="isCollapsed">
+                        {{ child.title }}
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</aside>

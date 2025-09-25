@@ -1,0 +1,27 @@
+.login-container {
+  background-color: #ffffff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 900px;
+  height:100%;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #007bff, #00d4ff) border-box;
+  background-clip: padding-box, border-box;
+}
+
+
+ .brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }

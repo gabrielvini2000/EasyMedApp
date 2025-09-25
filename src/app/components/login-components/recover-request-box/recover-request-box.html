@@ -1,0 +1,27 @@
+
+<div [@fadeInDelayed]>
+    <div class="login-container d-flex align-items-center justify-content-center min-vh-100">
+      <div class="login-card shadow-lg p-4 rounded-4">
+        <div class="text-center mb-4">
+          <h2 class="brand">Redefinir Senha</h2>
+          <p class="text-muted">Informe seu e-mail para redefinir sua senha</p>
+        </div>
+
+        <form>
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" class="form-control rounded-3" id="email" placeholder="Digite seu e-mail">
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary rounded-3 fw-bold">Enviar Link</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          <a routerLink="/login" class="text-decoration-none">Voltar para o login</a>
+        </div>
+      </div>
+    </div>
+  
+</div>

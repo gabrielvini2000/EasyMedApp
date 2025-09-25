@@ -1,0 +1,260 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  margin-top: 70px; // Altura do header fixo
+  
+  @media (max-width: 991.98px) {
+    margin-top: 60px;
+  }
+}
+
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  
+  @media (max-width: 991.98px) {
+    padding: 1rem;
+    margin-left: 0;
+  }
+}
+
+.content-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+// Estilos para o conteúdo de exemplo
+.welcome-card {
+  background: linear-gradient(135deg, #ffffff, #f1f8ff);
+  color: #1e293b;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 123, 255, 0.1);
+  border: 1px solid rgba(0, 123, 255, 0.1);
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #00d4ff);
+  }
+}
+
+.stats-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-weight: 600;
+    color: #1e293b;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+// Responsividade
+@media (max-width: 767.98px) {
+  .main-content {
+    padding: 0.75rem;
+  }
+  
+  .welcome-card {
+    border-radius: 16px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Importar fontes profissionais
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+// Variáveis CSS
+:root {
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-heading: 'Poppins', var(--font-primary);
+  --primary-blue: #007bff;
+  --primary-gradient: linear-gradient(135deg, #007bff, #00d4ff);
+  --secondary-gradient: linear-gradient(135deg, #00d4ff, #007bff);
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 70px;
+  --header-height: 70px;
+}
+
+// Estilos globais
+body {
+  font-family: var(--font-primary);
+  background-color: #ffffff;
+  color: #333;
+  line-height: 1.6;
+}
+
+// Scrollbar personalizada
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-radius: 4px;
+  
+  &:hover {
+    background: linear-gradient(135deg, #0056b3, #003d80);
+  }
+}
+
+// Cards com design moderno
+.card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  }
+}
+
+// Botões com design moderno
+.btn {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  border-radius: 12px;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  
+  &.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+    }
+  }
+}
+
+// Animações melhoradas
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Utilitários de cor
+.bg-primary-light {
+  background: rgba(0, 123, 255, 0.1) !important;
+}
+
+.bg-success-light {
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+
+.bg-info-light {
+  background: rgba(2, 132, 199, 0.1) !important;
+}
+
+.bg-warning-light {
+  background: rgba(251, 191, 36, 0.1) !important;
+}
+
+.text-primary {
+  color: #007bff !important;
+}
+
+.text-success {
+  color: #22c55e !important;
+}
+
+.text-info {
+  color: #0ea5e9 !important;
+}
+
+.text-warning {
+  color: #f59e0b !important;
+}
